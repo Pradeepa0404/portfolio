@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pradeepa S • Portfolio</title>
+  <style>
+    :root {
+      --primary: #8b4513;   /* Saddle Brown */
+      --secondary: #5c3317; /* Dark Coffee */
+      --text: #111;
+      --text-light: #333;
+      --bg: linear-gradient(180deg, #d7ccc8, #a1887f, #795548);
+      --box-bg: #fdfdfb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    section { padding: 70px 20px; }
+    .wrap { max-width: 1100px; margin: auto; }
+    h2 { font-size: 2rem; margin-bottom: 20px; text-align: center; color: var(--primary); }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; background: var(--box-bg);
+      border-bottom: 1px solid #ccc; z-index: 100;
+    }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 20px; max-width: 1000px; margin: auto;
+    }
+    nav a { margin: 0 12px; color: var(--text-light); font-weight: 500; text-decoration: none; }
+    nav a:hover { color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      text-align: center; padding: 100px 20px;
+      background: var(--box-bg); border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 10px; color: var(--primary); }
+    .hero p { font-size: 1.2rem; color: var(--text-light); min-height: 30px; }
+    .typing { border-right: 2px solid var(--primary); display: inline-block; animation: blink 0.8s infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; margin-top: 20px; padding: 12px 24px;
+      background: var(--primary); color: #fff; border-radius: 6px;
+      font-weight: bold; text-decoration: none; transition: 0.3s;
+    }
+    .btn:hover { background: var(--secondary); }
+
+    /* General Box */
+    .box {
+      background: var(--box-bg);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      margin-bottom: 20px;
+    }
+    .box:hover { transform: translateY(-5px); }
+
+    /* Skills - horizontal */
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .skills-box {
+      flex: 1 1 280px;
+      background: var(--box-bg);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      opacity: 0; transform: translateY(40px); transition: all 0.8s ease;
+    }
+    .skills-box.show { opacity: 1; transform: translateY(0); }
+    .skills-box h3 { color: var(--primary); margin-bottom: 10px; }
+
+    /* Projects - horizontal */
+    .projects-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .project-box {
+      flex: 1 1 320px;
+      background: var(--box-bg);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0; transform: translateY(40px); transition: all 0.8s ease;
+    }
+    .project-box.show { opacity: 1; transform: translateY(0); }
+    .project-box:hover { transform: scale(1.05); box-shadow: 0 12px 25px rgba(0,0,0,0.3), 0 0 20px rgba(139,69,19,0.3); }
+    .project-box h3 { color: var(--primary); margin-bottom: 8px; }
+    .project-box ul { margin-left: 20px; }
+    .project-box ul li { margin: 5px 0; }
+
+    /* Contact */
+    form { max-width: 500px; margin: 30px auto 0 auto; text-align: left; }
+    input, textarea {
+      width: 100%; padding: 12px; margin: 10px 0;
+      border: 1px solid #bbb; border-radius: 6px;
+      background: #f9f6f2; color: var(--text); font-size: 1rem;
+    }
+    button {
+      padding: 12px 20px; background: var(--primary); color: #fff;
+      border: none; border-radius: 6px; font-weight: bold; cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: var(--secondary); }
+
+    footer {
+      text-align: center; padding: 25px; background: var(--box-bg);
+      color: var(--text-light); font-size: 0.9rem; margin-top: 40px;
+      border-top: 1px solid #ccc;
+    }
+
+    /* Fade-in effect */
+    .fade { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+    .fade.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div><b>Pradeepa S</b></div>
+      <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="wrap fade">
+    <div class="hero">
+      <h1>Hi, I'm Pradeepa S</h1>
+      <p><span id="typing" class="typing"></span></p>
+      <a class="btn" href="c:\Users\pradeepasaravanan\Downloads\Pradeepa.S resume.pdf.pdf" download>Download Resume</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="wrap fade">
+    <div class="box">
+      <h2>About Me</h2>
+      <p>
+        Motivated and detail-oriented <b>ECE student</b> with strong knowledge in
+        <b>Java, SQL, HTML, CSS</b> and a growing interest in <b>Cloud Computing</b>.  
+        Experienced in academic and internship projects including a <b>Wearable Tracking System</b>,
+        <b>Voice Recognition System</b>, and a <b>Calculator App</b>.  
+        Passionate about building real-world applications, problem solving, and continuous learning.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <div class="skills-row">
+      <div class="skills-box"> <h3>Programming Languages</h3> <p>Java, SQL, HTML, CSS</p> </div>
+      <div class="skills-box"> <h3>Tools</h3> <p>Eclipse, Git, VS Code</p> </div>
+      <div class="skills-box"> <h3>Other Skills</h3> <p>Cloud Computing, UI/UX Basics, Problem Solving</p> </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <div class="projects-row">
+      <div class="project-box">
+        <h3>Wearable Tracking System</h3>
+        <ul>
+          <li>Developed to monitor routines and health data for patients.</li>
+          <li>Helps in tracking cognitive impairment conditions.</li>
+          <li>Built using embedded hardware & software integration.</li>
+          <li>Focus on real-time alerts and easy usage for patients.</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <h3>Voice Recognition System</h3>
+        <ul>
+          <li>Implemented Java-based speech recognition.</li>
+          <li>Integrated CMU Sphinx & Google Speech-to-Text API.</li>
+          <li>Recognizes basic voice commands for system automation.</li>
+          <li>Improved accessibility for differently-abled users.</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <h3>Calculator App</h3>
+        <ul>
+          <li>Built with HTML, CSS, and JavaScript.</li>
+          <li>Handles basic arithmetic operations.</li>
+          <li>Responsive and clean user interface.</li>
+          <li>Hosted live on GitHub Pages.</li>
+        </ul>
+        <!-- Direct GitHub Pages project link -->
+        <a class="btn" href="https://github.com/Pradeepa0404/calculater-project" target="_blank">view code</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="wrap fade">
+    <div class="box">
+      <h2>Experience</h2>
+      <h3>Java Programming Intern – Six Phrase</h3>
+      <p><i>Jul 2024 – Aug 2024</i></p>
+      <p>Worked on Java fundamentals, OOP, exception handling, and mini-projects with control structures & inheritance.</p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="wrap fade">
+    <div class="box">
+      <h2>Education</h2>
+      <h3>B.E. ECE</h3>
+      <p>Nandha College of Technology, Erode (2021–2025) – <b>79%</b></p>
+      <h3>HSC</h3>
+      <p>Govt. Hr. Sec. School, Perundurai (2020–2021) – <b>81%</b></p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="wrap fade">
+    <div class="box" style="text-align:center;">
+      <h2>Contact</h2>
+      <p><b>Email:</b> <a href="mailto:pradeepasaravanan0404@gmail.com">pradeepasaravanan0404@gmail.com</a></p>
+      <p><b>Phone:</b> 6374883807</p>
+      <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/pradeepa-saravanan-587848320" target="_blank">Profile</a></p>
+
+      <h3 style="margin-top:30px;">Message Me</h3>
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Pradeepa S — Portfolio Website</p>
+  </footer>
+
+  <!-- Scroll + Typing Animation Script -->
+  <script>
+    // Scroll animations
+    const fadeElements = document.querySelectorAll('.fade, .skills-box, .project-box');
+    function showOnScroll() {
+      fadeElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('show');
+        }
+      });
+    }
+    window.addEventListener('scroll', showOnScroll);
+    window.addEventListener('load', showOnScroll);
+
+    // Typing animation
+    const typingElement = document.getElementById("typing");
+    const roles = ["ECE Student", "Java & Web Developer", "Cloud Enthusiast"];
+    let roleIndex = 0, charIndex = 0, isDeleting = false;
+
+    function typeEffect() {
+      let currentRole = roles[roleIndex];
+      if (!isDeleting) {
+        typingElement.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === currentRole.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, 1500);
+          return;
+        }
+      } else {
+        typingElement.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+      }
+      setTimeout(typeEffect, isDeleting ? 60 : 120);
+    }
+    window.onload = typeEffect;
+  </script>
+</body>
+</html>
